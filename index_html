@@ -1,0 +1,1559 @@
+
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>3D-animasjon | Eksamensportfolio</title>
+
+    <style>
+
+        /* =====================================
+           DESIGN SYSTEM
+        ===================================== */
+
+        :root {
+            --background: #fcf9f7;
+            --white: #ffffff;
+            --text: #292124;
+            --muted: #796d72;
+            --pink: #eed5df;
+            --rose: #a35373;
+            --border: #e7dce0;
+            --serif: Georgia, "Times New Roman", serif;
+            --sans: -apple-system, BlinkMacSystemFont,
+                    "Segoe UI", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: var(--sans);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--rose);
+            outline-offset: 5px;
+        }
+
+        .container {
+            width: min(1320px, 90%);
+            margin: auto;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* =====================================
+           NAVIGATION
+        ===================================== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(252, 249, 247, 0.94);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navigation {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 27px;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--rose);
+        }
+
+        .logo small {
+            font-family: var(--sans);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: var(--muted);
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            font-size: 12px;
+            color: var(--muted);
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--rose);
+        }
+
+        /* =====================================
+           HERO
+        ===================================== */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 0.95fr;
+            align-items: center;
+            gap: 65px;
+            padding: 85px 0;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(44px, 6.5vw, 96px);
+            font-weight: 400;
+            letter-spacing: -5px;
+            line-height: 1.05;
+            margin: 25px 0 0;
+        }
+
+        .hero h1 span {
+            color: var(--rose);
+        }
+
+        .hero h2 {
+            font-family: var(--serif);
+            font-size: clamp(30px, 4vw, 57px);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--rose);
+            letter-spacing: -2px;
+            margin: 5px 0 24px;
+        }
+
+        .hero-description {
+            max-width: 460px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .student-info {
+            display: flex;
+            gap: 45px;
+            padding: 25px 0;
+            margin-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        .student-info small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .student-info strong {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .explore-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 32px;
+            padding: 12px 20px;
+            border: 1px solid #d8b9c7;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+
+        .explore-button:hover {
+            background: var(--pink);
+        }
+
+        .hero-image {
+            padding: 10px;
+            background: #f4e3e9;
+            border: 1px solid var(--border);
+        }
+
+        .hero-image img {
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        .hero-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 5px 3px;
+        }
+
+        .hero-caption span {
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            color: var(--rose);
+        }
+
+        .hero-caption strong {
+            font-family: var(--serif);
+            font-size: 22px;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        /* =====================================
+           PROJECT OVERVIEW
+        ===================================== */
+
+        .overview {
+            padding-bottom: 80px;
+        }
+
+        .section-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+        }
+
+        .section-label h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 30px;
+            margin: 0;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .overview-card {
+            background: white;
+            border: 1px solid var(--border);
+            transition: transform 0.3s,
+                        box-shadow 0.3s;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px #3a202412;
+        }
+
+        .overview-card img {
+            aspect-ratio: 2 / 1;
+            object-fit: cover;
+        }
+
+        .overview-text {
+            padding: 20px;
+            border-top: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .overview-text small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .overview-text h3 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 27px;
+            margin: 4px 0 0;
+        }
+
+        .overview-text .arrow {
+            color: var(--accent-dark);
+            font-size: 24px;
+        }
+
+        /* PROJECT COLORS */
+
+        .mint {
+            --accent: #a8ceb7;
+            --accent-dark: #48745b;
+            --tint: #eef5ef;
+        }
+
+        .blue {
+            --accent: #afc4d7;
+            --accent-dark: #536c85;
+            --tint: #edf2f7;
+        }
+
+        .rose {
+            --accent: #d6a0b7;
+            --accent-dark: #a35373;
+            --tint: #f7e8ee;
+        }
+
+        /* =====================================
+           PROJECT SECTIONS
+        ===================================== */
+
+        .project {
+            border-top: 1px solid var(--border);
+            padding: 65px 0 85px;
+        }
+
+        .project-heading {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            align-items: start;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .project-number {
+            font-family: var(--serif);
+            font-size: 72px;
+            font-weight: 400;
+            line-height: 1;
+            color: var(--accent-dark);
+            letter-spacing: -4px;
+        }
+
+        .project-heading .eyebrow {
+            color: var(--accent-dark);
+            margin: 0 0 8px;
+        }
+
+        .project-heading h2 {
+            font-family: var(--serif);
+            font-size: clamp(38px, 5vw, 64px);
+            font-weight: 400;
+            letter-spacing: -2px;
+            line-height: 1.15;
+            margin: 0 0 12px;
+        }
+
+        .project-description {
+            color: var(--muted);
+            max-width: 720px;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .project-index {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--muted);
+        }
+
+        .project-media {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: start;
+            gap: 30px;
+        }
+
+        .media-column {
+            min-width: 0;
+        }
+
+        .media-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .media-label strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* =====================================
+           VIDEO
+        ===================================== */
+
+        .video {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background: #201a1e;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .video iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            isolation: isolate;
+        }
+
+        .video-placeholder::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--poster) center / cover;
+            filter: blur(4px);
+            transform: scale(1.05);
+            z-index: -2;
+        }
+
+        .video-placeholder::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #21151db0;
+            z-index: -1;
+        }
+
+        .play-circle {
+            width: 60px;
+            height: 60px;
+            border: 1px solid #ffffffaa;
+            border-radius: 50%;
+            background: #ffffff18;
+            display: grid;
+            place-items: center;
+            margin-bottom: 10px;
+        }
+
+        .play-circle svg {
+            width: 22px;
+            fill: white;
+        }
+
+        .video-placeholder h3 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 27px;
+            margin: 0;
+        }
+
+        .video-placeholder p {
+            font-size: 12px;
+            color: #f3e8ed;
+            margin: 0;
+        }
+
+        .youtube-link {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .youtube-link:hover {
+            color: var(--rose);
+        }
+
+        /* =====================================
+           ARNOLD IMAGE CAROUSEL
+        ===================================== */
+
+        .carousel {
+            position: relative;
+            background: white;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .carousel-image {
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+            background: #f0ebed;
+        }
+
+        .carousel-caption {
+            padding: 11px 15px;
+            font-size: 11px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        .carousel-controls {
+            position: absolute;
+            top: calc((100% - 42px) / 2);
+            left: 12px;
+            right: 12px;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .carousel-controls button {
+            pointer-events: auto;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ffffffed;
+            border: 1px solid #ffffff;
+            color: #382730;
+            font-size: 20px;
+            box-shadow: 0 3px 15px #00000015;
+            transition: background 0.2s;
+        }
+
+        .carousel-controls button:hover {
+            background: var(--tint);
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .thumbnail {
+            width: 85px;
+            background: transparent;
+            border: 1px solid transparent;
+            padding: 4px;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+
+        .thumbnail img {
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        .thumbnail.active {
+            border-color: var(--accent-dark);
+            background: var(--tint);
+            opacity: 1;
+        }
+
+        .thumbnail:hover {
+            opacity: 1;
+        }
+
+        .gallery-note {
+            font-size: 11px;
+            color: var(--muted);
+            margin: 6px 0 0;
+        }
+
+        /* =====================================
+           PROJECT INFORMATION
+        ===================================== */
+
+        .project-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            background: var(--tint);
+            border: 1px solid var(--border);
+            padding: 25px 30px;
+            margin-top: 35px;
+        }
+
+        .detail small {
+            display: block;
+            font-size: 9px;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--accent-dark);
+            margin-bottom: 4px;
+        }
+
+        .detail span {
+            font-size: 13px;
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        footer {
+            background: #f4eaee;
+            border-top: 1px solid var(--border);
+            padding: 35px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        footer h3 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 29px;
+            margin: 0;
+        }
+
+        footer p,
+        footer a {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* =====================================
+           RESPONSIVE DESIGN
+        ===================================== */
+
+        @media (max-width: 850px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 45px 0;
+                gap: 30px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .project-media {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .project-heading {
+                grid-template-columns: 60px 1fr;
+                gap: 15px;
+            }
+
+            .project-number {
+                font-size: 48px;
+            }
+
+            .project-index,
+            .semester,
+            .logo small {
+                display: none;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .overview-grid {
+                gap: 10px;
+            }
+
+            .overview-text {
+                padding: 12px;
+            }
+
+            .overview-text h3 {
+                font-size: 19px;
+            }
+
+            .overview-text .arrow {
+                display: none;
+            }
+
+            .project-details {
+                padding: 18px;
+                gap: 15px;
+            }
+
+            .project {
+                padding: 40px 0 55px;
+            }
+
+            .footer-content {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .navigation {
+                flex-wrap: wrap;
+                padding: 12px 0;
+                gap: 10px;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .overview-text h3 {
+                font-size: 16px;
+            }
+
+            .overview-text small {
+                font-size: 8px;
+            }
+
+            .hero-caption strong {
+                font-size: 18px;
+            }
+
+            .project-details {
+                grid-template-columns: 1fr;
+            }
+
+            .section-label .eyebrow {
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <header>
+        <div class="container navigation">
+
+            <a class="logo" href="#top">
+                T<span>.</span>G
+                <small> / PORTFOLIO</small>
+            </a>
+
+            <nav aria-label="Prosjektnavigasjon">
+                <a href="#oblig-1">01 Robot</a>
+                <a href="#oblig-2">02 Wizard Lab</a>
+                <a href="#oblig-3">03 Cerise</a>
+            </nav>
+
+            <span class="eyebrow semester">
+                Høst 2026
+            </span>
+
+        </div>
+    </header>
+
+
+    <main id="top" class="container">
+
+        <!-- =====================================
+             HERO
+        ====================================== -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    Høgskolen i Østfold<br>
+                    Digitale medier og design
+                </p>
+
+                <h1>3D-animasjon<span>.</span></h1>
+
+                <h2>Eksamensportfolio</h2>
+
+                <p class="hero-description">
+                    En visuell samling av tre obligatoriske
+                    oppgaver i 3D-animasjon. Fra karakterdesign
+                    og fantasifulle omgivelser til en konseptuell
+                    reklamefilm med fokus på produktdesign,
+                    bevegelse og visuelt uttrykk.
+                </p>
+
+                <div class="student-info">
+
+                    <div>
+                        <small>STUDENT</small>
+                        <strong>Tania Ghasedi</strong>
+                    </div>
+
+                    <div>
+                        <small>SEMESTER</small>
+                        <strong>Høsten 2026</strong>
+                    </div>
+
+                </div>
+
+                <a class="explore-button" href="#prosjekter">
+                    Utforsk prosjektene
+                    <span>↓</span>
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img
+                    src="arnold_render1.webp"
+                    alt="Maison Cerise – kirsebærinspirert reklamefilm"
+                >
+
+                <div class="hero-caption">
+                    <span>UTVALGT PROSJEKT / 03</span>
+                    <strong>Maison Cerise</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PROJECT OVERVIEW
+        ====================================== -->
+
+        <section class="overview" id="prosjekter">
+
+            <div class="section-label">
+                <h2>Prosjekter</h2>
+                <span class="eyebrow">01 — 03 / Høst 2026</span>
+            </div>
+
+            <div class="overview-grid">
+
+                <a href="#oblig-1" class="overview-card mint">
+
+                    <img src="render_1.webp" alt="Robot">
+
+                    <div class="overview-text">
+                        <div>
+                            <small>OBLIG 01</small>
+                            <h3>Robot</h3>
+                        </div>
+                        <span class="arrow">↗</span>
+                    </div>
+
+                </a>
+
+                <a href="#oblig-2" class="overview-card blue">
+
+                    <img src="render3-3danimasjon.webp"
+                         alt="Wizard Lab">
+
+                    <div class="overview-text">
+                        <div>
+                            <small>OBLIG 02</small>
+                            <h3>Wizard Lab</h3>
+                        </div>
+                        <span class="arrow">↗</span>
+                    </div>
+
+                </a>
+
+                <a href="#oblig-3" class="overview-card rose">
+
+                    <img src="arnold_render1.webp"
+                         alt="Maison Cerise">
+
+                    <div class="overview-text">
+                        <div>
+                            <small>OBLIG 03</small>
+                            <h3>Maison Cerise</h3>
+                        </div>
+                        <span class="arrow">↗</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ALL THREE PROJECTS
+             Generated automatically below
+        ====================================== -->
+
+        <div id="project-sections"></div>
+
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <div class="container footer-content">
+
+            <div>
+                <h3>3D-animasjon.</h3>
+                <p>Høgskolen i Østfold · Høsten 2026</p>
+            </div>
+
+            <a href="#top">Til toppen ↑</a>
+
+            <p>
+                Tania Ghasedi / Eksamensportfolio
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        /* =====================================
+           YOUTUBE LINKS
+
+           LIM INN YOUTUBE-LENKENE HER.
+           Du trenger ikke endre noe annet.
+        ===================================== */
+
+        const youtubeLinks = {
+
+            oblig1: "",
+
+            oblig2: "https://www.youtube.com/watch?v=mIcoDZi2Ysk",
+
+            oblig3: ""
+
+        };
+
+
+        /* =====================================
+           PROJECT CONTENT
+        ===================================== */
+
+        const projects = [
+
+            {
+                id: "oblig-1",
+                number: "01",
+                theme: "mint",
+                title: "Robot",
+                category: "Karakteranimasjon",
+
+                description:
+                    "En liten robot i et stilisert og fargerikt landskap. Prosjektet utforsker karakterdesign, bevegelse og samspillet mellom karakteren og dens omgivelser.",
+
+                video: youtubeLinks.oblig1,
+
+                focus: "Karakterdesign og animasjon",
+
+                images: [
+                    {
+                        src: "render_1.webp",
+                        caption: "Oversikt over robotens verden"
+                    },
+                    {
+                        src: "render_3.webp",
+                        caption: "Roboten ved vannet"
+                    },
+                    {
+                        src: "render_5.webp",
+                        caption: "Alternativ kameravinkel"
+                    }
+                ]
+            },
+
+            {
+                id: "oblig-2",
+                number: "02",
+                theme: "blue",
+                title: "Wizard Lab",
+                category: "Animasjon og visuelle effekter",
+
+                description:
+                    "Et magisk laboratorium i en fantasifull skog, med stiliserte karakterer, blomster og en fargerik bryggegryte. Prosjektet utforsker dynamiske elementer og visuelle effekter i et helhetlig 3D-miljø.",
+
+                video: youtubeLinks.oblig2,
+
+                focus: "Dynamikk og visuelle effekter",
+
+                images: [
+                    {
+                        src: "render3-3danimasjon.webp",
+                        caption: "Oversikt over det magiske laboratoriet"
+                    },
+                    {
+                        src: "render-1-animasjon.webp",
+                        caption: "Karakterene rundt bryggegryten"
+                    },
+                    {
+                        src: "render-2-3danimasjon.webp",
+                        caption: "Detaljer fra laboratoriet"
+                    }
+                ]
+            },
+
+            {
+                id: "oblig-3",
+                number: "03",
+                theme: "rose",
+                title: "Maison Cerise",
+                category: "Reklamefilm",
+
+                description:
+                    "En konseptuell reklamefilm for en kirsebærinspirert lipgloss. Glansfulle materialer, animert gloss, produktdesign og et rosa univers av kirsebær og blomster skaper et sammenhengende visuelt uttrykk.",
+
+                video: youtubeLinks.oblig3,
+
+                focus: "Produktanimasjon og materialdesign",
+
+                images: [
+                    {
+                        src: "arnold_render1.webp",
+                        caption: "Maison Cerise – gloss og produktpresentasjon"
+                    },
+                    {
+                        src: "cerise_arnold1.webp",
+                        caption: "Produktet i det kirsebærinspirerte universet"
+                    }
+
+                    // Legg eventuelt inn tredje bilde her:
+                    // ,{
+                    //     src: "cerise_arnold3.jpg",
+                    //     caption: "Detaljbilde fra reklamefilmen"
+                    // }
+                ]
+            }
+
+        ];
+
+
+        /* =====================================
+           EXTRACT YOUTUBE VIDEO ID
+        ===================================== */
+
+        function getYoutubeId(url) {
+
+            if (!url) return null;
+
+            if (/^[a-zA-Z0-9_-]{11}$/.test(url)) {
+                return url;
+            }
+
+            try {
+
+                const parsed = new URL(url);
+
+                if (parsed.hostname === "youtu.be") {
+                    return parsed.pathname.split("/")[1];
+                }
+
+                if (parsed.searchParams.has("v")) {
+                    return parsed.searchParams.get("v");
+                }
+
+                const parts = parsed.pathname.split("/");
+
+                if (parts.includes("embed") ||
+                    parts.includes("shorts")) {
+
+                    return parts[2];
+                }
+
+            } catch (error) {
+                return null;
+            }
+
+            return null;
+        }
+
+
+        /* =====================================
+           CREATE VIDEO PLAYER
+        ===================================== */
+
+        function createVideo(project) {
+
+            const videoId = getYoutubeId(project.video);
+
+            if (videoId &&
+                /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+
+                return `
+
+                    <div class="video">
+
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/${videoId}"
+                            title="${project.title} – animasjonsfilm"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+
+                    </div>
+
+                    <a class="youtube-link"
+                       href="https://www.youtube.com/watch?v=${videoId}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <span>Se animasjonen på YouTube</span>
+                        <span>↗</span>
+
+                    </a>
+
+                `;
+            }
+
+            return `
+
+                <div class="video"
+                     style="--poster: url('${project.images[0].src}')">
+
+                    <div class="video-placeholder">
+
+                        <div class="play-circle">
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+                                <path d="M8 5v14l12-7z"/>
+                            </svg>
+                        </div>
+
+                        <h3>Video kommer</h3>
+                        <p>Animasjonsfilmen legges til her.</p>
+
+                    </div>
+
+                </div>
+
+            `;
+        }
+
+
+        /* =====================================
+           CREATE PROJECT SECTIONS
+        ===================================== */
+
+        const projectContainer =
+            document.getElementById("project-sections");
+
+
+        projects.forEach(project => {
+
+            const section = document.createElement("section");
+
+            section.id = project.id;
+
+            section.className = `project ${project.theme}`;
+
+            section.innerHTML = `
+
+                <div class="project-heading">
+
+                    <span class="project-number">
+                        ${project.number}
+                    </span>
+
+                    <div>
+
+                        <p class="eyebrow">
+                            Obligatorisk oppgave
+                            ${Number(project.number)}
+                            / ${project.category}
+                        </p>
+
+                        <h2>${project.title}</h2>
+
+                        <p class="project-description">
+                            ${project.description}
+                        </p>
+
+                    </div>
+
+                    <span class="project-index">
+                        ${project.number} / 03
+                    </span>
+
+                </div>
+
+
+                <div class="project-media">
+
+                    <!-- VIDEO -->
+
+                    <div class="media-column">
+
+                        <div class="media-label">
+                            <strong>01 / Animasjonsfilm</strong>
+                            <span>YouTube</span>
+                        </div>
+
+                        ${createVideo(project)}
+
+                    </div>
+
+
+                    <!-- ARNOLD CAROUSEL -->
+
+                    <div class="media-column gallery">
+
+                        <div class="media-label">
+
+                            <strong>02 / Arnold-stillbilder</strong>
+
+                            <span class="image-counter"
+                                  aria-live="polite">
+
+                                01 / ${String(
+                                    project.images.length
+                                ).padStart(2, "0")}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="carousel">
+
+                            <a class="full-image"
+                               href="${project.images[0].src}"
+                               target="_blank"
+                               rel="noopener">
+
+                                <img
+                                    class="carousel-image"
+                                    src="${project.images[0].src}"
+                                    alt="${project.images[0].caption}"
+                                    loading="lazy"
+                                >
+
+                            </a>
+
+                            <div class="carousel-caption">
+                                ${project.images[0].caption}
+                            </div>
+
+                            <div class="carousel-controls">
+
+                                <button type="button"
+                                        class="previous"
+                                        aria-label="Forrige bilde">
+                                    ←
+                                </button>
+
+                                <button type="button"
+                                        class="next"
+                                        aria-label="Neste bilde">
+                                    →
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="thumbnails">
+
+                            ${project.images.map((image, i) => `
+
+                                <button
+                                    type="button"
+                                    class="thumbnail ${i === 0 ? "active" : ""}"
+                                    data-index="${i}"
+                                    aria-label="Vis bilde ${i + 1}"
+                                    aria-current="${i === 0}"
+                                >
+
+                                    <img src="${image.src}"
+                                         alt="${image.caption}"
+                                         loading="lazy">
+
+                                </button>
+
+                            `).join("")}
+
+                        </div>
+
+                        <p class="gallery-note">
+                            Velg et bilde for å åpne det i full størrelse.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project-details">
+
+                    <div class="detail">
+                        <small>Programvare</small>
+                        <span>Autodesk Maya</span>
+                    </div>
+
+                    <div class="detail">
+                        <small>Rendering</small>
+                        <span>Arnold Renderer</span>
+                    </div>
+
+                    <div class="detail">
+                        <small>Fokusområde</small>
+                        <span>${project.focus}</span>
+                    </div>
+
+                </div>
+
+            `;
+
+
+            projectContainer.appendChild(section);
+
+
+            /* =====================================
+               CAROUSEL FUNCTIONALITY
+            ===================================== */
+
+            let currentIndex = 0;
+
+            const gallery = section.querySelector(".gallery");
+
+            const image =
+                gallery.querySelector(".carousel-image");
+
+            const caption =
+                gallery.querySelector(".carousel-caption");
+
+            const counter =
+                gallery.querySelector(".image-counter");
+
+            const fullImage =
+                gallery.querySelector(".full-image");
+
+            const thumbnails =
+                gallery.querySelectorAll(".thumbnail");
+
+
+            function showImage(index) {
+
+                const total = project.images.length;
+
+                currentIndex = (index + total) % total;
+
+                const selected = project.images[currentIndex];
+
+                image.src = selected.src;
+
+                image.alt = selected.caption;
+
+                caption.textContent = selected.caption;
+
+                fullImage.href = selected.src;
+
+                counter.textContent =
+
+                    String(currentIndex + 1).padStart(2, "0")
+
+                    + " / " +
+
+                    String(total).padStart(2, "0");
+
+
+                thumbnails.forEach((thumbnail, i) => {
+
+                    thumbnail.classList.toggle(
+                        "active",
+                        i === currentIndex
+                    );
+
+                    thumbnail.setAttribute(
+                        "aria-current",
+                        String(i === currentIndex)
+                    );
+
+                });
+
+            }
+
+
+            gallery.querySelector(".previous")
+                .addEventListener("click", () => {
+                    showImage(currentIndex - 1);
+                });
+
+
+            gallery.querySelector(".next")
+                .addEventListener("click", () => {
+                    showImage(currentIndex + 1);
+                });
+
+
+            thumbnails.forEach((thumbnail, i) => {
+
+                thumbnail.addEventListener("click", () => {
+                    showImage(i);
+                });
+
+            });
+
+
+            // Navigation with keyboard
+
+            gallery.addEventListener("keydown", event => {
+
+                if (event.key === "ArrowRight") {
+
+                    event.preventDefault();
+                    showImage(currentIndex + 1);
+
+                }
+
+                if (event.key === "ArrowLeft") {
+
+                    event.preventDefault();
+                    showImage(currentIndex - 1);
+
+                }
+
+            });
+
+
+            // Swipe navigation on mobile
+
+            let touchStart = 0;
+
+            gallery.addEventListener("touchstart", event => {
+
+                touchStart = event.changedTouches[0].clientX;
+
+            }, { passive: true });
+
+
+            gallery.addEventListener("touchend", event => {
+
+                const difference =
+                    event.changedTouches[0].clientX - touchStart;
+
+                if (difference > 50) {
+                    showImage(currentIndex - 1);
+                }
+
+                if (difference < -50) {
+                    showImage(currentIndex + 1);
+                }
+
+            }, { passive: true });
+
+        });
+
+
+        /* =====================================
+           IMAGE FALLBACK
+
+           Supports the JPG images from the ZIP
+           as well as your original WebP images.
+        ===================================== */
+
+        const imageFallbacks = {
+
+            "render_1.webp": "images/oblig-1-01.jpg",
+            "render_3.webp": "images/oblig-1-02.jpg",
+            "render_5.webp": "images/oblig-1-03.jpg",
+
+            "render3-3danimasjon.webp": "images/oblig-2-01.jpg",
+            "render-1-animasjon.webp": "images/oblig-2-02.jpg",
+            "render-2-3danimasjon.webp": "images/oblig-2-03.jpg",
+
+            "arnold_render1.webp": "images/oblig-3-01.jpg",
+            "cerise_arnold1.webp": "images/oblig-3-02.jpg"
+
+        };
+
+        function useFallback(image) {
+
+            const source = image.getAttribute("src");
+
+            if (imageFallbacks[source]) {
+
+                image.src = imageFallbacks[source];
+
+                const link = image.closest(".full-image");
+
+                if (link) {
+                    link.href = imageFallbacks[source];
+                }
+
+            }
+
+        }
+
+        document.addEventListener("error", event => {
+
+            if (event.target.tagName === "IMG") {
+                useFallback(event.target);
+            }
+
+        }, true);
+
+        document.querySelectorAll("img").forEach(image => {
+
+            if (image.complete && image.naturalWidth === 0) {
+                useFallback(image);
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
