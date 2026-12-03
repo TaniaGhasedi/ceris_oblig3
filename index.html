@@ -1,0 +1,1950 @@
+
+<!DOCTYPE html>
+<html lang="nb">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>3D-animasjon | Eksamensinnlevering</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ======================================
+   FARGER OG TYPOGRAFI
+====================================== */
+
+:root {
+    --white: #ffffff;
+    --background: #fafafa;
+    --light-grey: #f5f5f5;
+    --line: #e7e7e7;
+    --text: #555555;
+    --heading: #505050;
+    --muted: #767676;
+    --accent: #8b1d38;
+    --soft-accent: #f6edef;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Inter", "Avenir Next", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: #ead2d9;
+    color: #555555;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+.page {
+    max-width: 1160px;
+    margin: 28px auto;
+    background: var(--white);
+    border: 1px solid var(--line);
+}
+
+.wrap {
+    width: calc(100% - 100px);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+
+/* ======================================
+   HEADER
+====================================== */
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.hero {
+    text-align: center;
+    padding: 57px 20px 43px;
+}
+
+.hero .eyebrow {
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+h1 {
+    margin: 17px 0 8px;
+    font-size: clamp(38px, 6vw, 76px);
+    font-weight: 400;
+    letter-spacing: -.065em;
+    line-height: 1.1;
+    color: var(--heading);
+}
+
+.subtitle {
+    font-size: clamp(16px, 2vw, 23px);
+    font-weight: 300;
+    letter-spacing: -.4px;
+    color: var(--muted);
+    margin: 13px 0 28px;
+}
+
+.hero-divider {
+    width: min(310px, 80%);
+    height: 1px;
+    background: var(--line);
+    margin: 27px auto;
+    position: relative;
+}
+
+.hero-divider::after {
+    content: "";
+    position: absolute;
+    width: 38px;
+    height: 1px;
+    background: var(--accent);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.student {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2.4px;
+    color: var(--text);
+    font-weight: 500;
+}
+
+
+/* ======================================
+   NAVIGASJON
+====================================== */
+
+.navigation {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #ffffffed;
+    backdrop-filter: blur(18px);
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid var(--line);
+    gap: 35px;
+}
+
+.nav-item {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 15px;
+    font-size: 13px;
+    transition: color .25s;
+}
+
+.nav-number {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.nav-item.active::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    background: var(--accent);
+    bottom: -1px;
+    left: 0;
+    right: 0;
+}
+
+.nav-item.active .nav-number {
+    color: var(--accent);
+}
+
+.nav-item:hover {
+    color: var(--accent);
+}
+
+
+/* ======================================
+   PROSJEKTSEKSJONER
+====================================== */
+
+.project {
+    padding: 42px 0 58px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 10px;
+}
+
+.project + .project {
+    padding-top: 55px;
+}
+
+.project:last-child {
+    border-bottom: 0;
+}
+
+.project-index {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.project-index span {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.project-index .index-number {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.project h2 {
+    font-size: clamp(30px, 4.5vw, 49px);
+    font-weight: 400;
+    letter-spacing: -.045em;
+    color: var(--heading);
+    line-height: 1.2;
+    margin: 0 0 15px;
+}
+
+.description {
+    max-width: 780px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0 0 25px;
+}
+
+.media-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    margin-bottom: 15px;
+}
+
+.media-heading h3 {
+    margin: 0;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.media-heading span {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+
+
+/* ======================================
+   VIDEO
+====================================== */
+
+.video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--light-grey);
+    border-radius: 9px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.video iframe,
+.video video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+}
+
+.video video {
+    object-fit: contain;
+}
+
+.video-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff12;
+}
+
+.play-button {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #ffffff55;
+    border: 2px solid white;
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(10px);
+    transition: transform .25s, background .25s;
+}
+
+.play-button:hover {
+    background: #ffffff90;
+    transform: scale(1.07);
+}
+
+.play-button svg {
+    width: 26px;
+    fill: white;
+}
+
+.video-status {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    background: #fffffff0;
+    padding: 9px 16px;
+    border-radius: 5px;
+    backdrop-filter: blur(12px);
+    font-size: 11px;
+    color: var(--text);
+}
+
+.video-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 11px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.video-caption a {
+    border-bottom: 1px solid #cccccc;
+}
+
+.video-caption a:hover {
+    color: var(--accent);
+}
+
+.preview-notice {
+    padding: 14px 17px;
+    margin-top: 12px;
+    background: var(--light-grey);
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--text);
+}
+
+
+/* ======================================
+   SIRKULÆR BILDEKARUSELL
+====================================== */
+
+.gallery-section {
+    margin-top: 34px;
+}
+
+.carousel {
+    position: relative;
+    padding: 0 0 15px;
+}
+
+.carousel-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    perspective: 1400px;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 53%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border: 3px solid white;
+    border-radius: 13px;
+    background: var(--light-grey);
+    overflow: hidden;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform:
+        translate(-50%, -50%)
+        translateZ(-250px)
+        scale(.5);
+
+    transition:
+        transform .65s cubic-bezier(.22,.61,.36,1),
+        opacity .45s ease,
+        box-shadow .45s ease;
+
+    box-shadow: 0 7px 18px #77777710;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #f8f8f8;
+}
+
+.slide.center {
+    opacity: 1;
+    pointer-events: auto;
+    cursor: zoom-in;
+    z-index: 5;
+
+    transform:
+        translate(-50%, -50%)
+        translateZ(0)
+        scale(1);
+
+    box-shadow: 0 15px 30px #77777725;
+}
+
+.slide.left {
+    opacity: .82;
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 2;
+
+    transform:
+        translate(-50%, -50%)
+        translateX(-52%)
+        translateZ(-80px)
+        scale(.82);
+}
+
+.slide.right {
+    opacity: .82;
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 2;
+
+    transform:
+        translate(-50%, -50%)
+        translateX(52%)
+        translateZ(-80px)
+        scale(.82);
+}
+
+.slide.left:hover,
+.slide.right:hover {
+    opacity: 1;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: white;
+    box-shadow: 0 4px 12px #77777712;
+    z-index: 10;
+    transition: background .25s;
+}
+
+.carousel-arrow:hover {
+    background: var(--soft-accent);
+}
+
+.carousel-arrow svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.prev {
+    left: 3px;
+}
+
+.next {
+    right: 3px;
+}
+
+.dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #dcdcdc;
+    position: relative;
+    transition: background .3s, transform .3s;
+}
+
+.dot::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+}
+
+.dot.active {
+    background: var(--accent);
+    transform: scale(1.12);
+}
+
+.gallery-caption {
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+    margin: 17px 0 0;
+}
+
+
+/* ======================================
+   PROSJEKTDETALJER
+====================================== */
+
+.project-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 0 0;
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 10px;
+    color: var(--muted);
+}
+
+
+/* ======================================
+   FULLSKJERMSGALLERI
+====================================== */
+
+dialog {
+    width: min(1120px, 95vw);
+    max-height: 94vh;
+    padding: 20px;
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+dialog::backdrop {
+    background: #ededede8;
+    backdrop-filter: blur(15px);
+}
+
+.lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+    font-size: 12px;
+}
+
+.close-button {
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    background: var(--light-grey);
+    padding: 7px 16px;
+}
+
+#large-image {
+    width: 100%;
+    max-height: 74vh;
+    object-fit: contain;
+}
+
+.lightbox-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin-top: 18px;
+    font-size: 12px;
+}
+
+.lightbox-controls button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--accent);
+}
+
+
+/* ======================================
+   FOOTER
+====================================== */
+
+footer {
+    background: #fafafa;
+    border-top: 1px solid var(--line);
+    padding: 28px 0 32px;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-info {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.footer-info p {
+    margin: 3px 0;
+}
+
+.hiof-logo {
+    height: 27px;
+    width: auto;
+    object-fit: contain;
+}
+
+.back-top {
+    display: block;
+    margin-top: 14px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* ======================================
+   RESPONSIVE
+====================================== */
+
+@media (max-width: 1200px) {
+
+    .page {
+        margin: 18px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .page {
+        margin: 0;
+        border: none;
+    }
+
+    .wrap {
+        width: calc(100% - 36px);
+    }
+
+    .hero {
+        padding: 40px 0 30px;
+    }
+
+    .topline {
+        font-size: 8px;
+        letter-spacing: .7px;
+        padding: 17px 0;
+    }
+
+    .student {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .nav-inner {
+        gap: 0;
+    }
+
+    .nav-item {
+        flex: 1;
+        font-size: 10px;
+        padding: 15px 6px;
+        gap: 5px;
+    }
+
+    .nav-number {
+        font-size: 9px;
+    }
+
+    .project {
+        padding: 30px 0 40px;
+    }
+
+    .project + .project {
+        padding-top: 35px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .project-index span {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .carousel-stage {
+        aspect-ratio: 1.65;
+    }
+
+    .slide {
+        width: 63%;
+        border-width: 2px;
+        border-radius: 8px;
+    }
+
+    .slide.left {
+        transform:
+            translate(-50%, -50%)
+            translateX(-44%)
+            translateZ(-60px)
+            scale(.78);
+    }
+
+    .slide.right {
+        transform:
+            translate(-50%, -50%)
+            translateX(44%)
+            translateZ(-60px)
+            scale(.78);
+    }
+
+    .carousel-arrow {
+        width: 31px;
+        height: 31px;
+    }
+
+    .carousel-arrow svg {
+        width: 13px;
+    }
+
+    .play-button {
+        width: 52px;
+        height: 52px;
+    }
+
+    .video-status {
+        left: 10px;
+        bottom: 10px;
+        font-size: 10px;
+        padding: 6px 11px;
+    }
+
+    .video-caption {
+        flex-wrap: wrap;
+    }
+
+    .footer-inner {
+        gap: 18px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="page" id="top">
+
+
+    <!-- MIDTSTILT HEADER -->
+
+    <header class="wrap">
+
+        <div class="topline">
+
+            <span>Individuelt studentarbeid</span>
+
+            <span>Høst 2026</span>
+
+        </div>
+
+        <div class="hero">
+
+            <div class="eyebrow">
+                Eksamensinnlevering
+            </div>
+
+            <h1>3D-animasjon</h1>
+
+            <p class="subtitle">
+                Obligatoriske oppgaver
+            </p>
+
+            <div class="hero-divider"></div>
+
+            <div class="student">
+
+                Tania Ghasedi &nbsp; · &nbsp; Høst 2026
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- NAVIGASJON -->
+
+    <div class="navigation">
+
+        <nav class="wrap nav-inner"
+             id="navigation"
+             aria-label="Prosjektnavigasjon">
+
+        </nav>
+
+    </div>
+
+
+    <!-- DE TRE OPPGAVENE -->
+
+    <main class="wrap" id="projects"></main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="wrap footer-inner">
+
+            <div class="footer-info">
+
+                <p>Tania Ghasedi · 3D-animasjon · 2026</p>
+
+                <p>
+                    Individuell eksamensinnlevering.
+                    Ikke en offisiell nettside for
+                    Høgskolen i Østfold.
+                </p>
+
+                <a class="back-top" href="#top">
+                    Til toppen ↑
+                </a>
+
+            </div>
+
+            <a href="https://www.hiof.no/"
+               target="_blank"
+               rel="noopener">
+
+                <img
+                    class="hiof-logo"
+                    src="https://www.hiof.no/om/dokumentmaler/bilder/hi_hovedlogo_nor_black.png"
+                    alt="Høgskolen i Østfold"
+                    loading="lazy">
+
+            </a>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<!-- FULLSKJERM FOR STILLBILDER -->
+
+<dialog id="lightbox">
+
+    <div class="lightbox-header">
+
+        <span id="lightbox-title"></span>
+
+        <button class="close-button" id="close-lightbox">
+            Lukk ×
+        </button>
+
+    </div>
+
+    <img id="large-image" alt="Arnold-stillbilde">
+
+    <div class="lightbox-controls">
+
+        <button id="large-prev"
+                aria-label="Forrige bilde">
+
+            ←
+
+        </button>
+
+        <span id="large-count"></span>
+
+        <button id="large-next"
+                aria-label="Neste bilde">
+
+            →
+
+        </button>
+
+    </div>
+
+</dialog>
+
+
+<script>
+
+/* ======================================
+   YOUTUBE-LENKER
+
+   LIM INN DE TO MANGLENDE LENKENE HER.
+====================================== */
+
+const videos = {
+
+    oblig3: "",
+
+    oblig1: "https://www.youtube.com/watch?v=mIcoDZi2Ysk",
+
+    oblig2: ""
+
+};
+
+
+/* ======================================
+   VALGFRIE LOKALE MP4-VIDEOER
+
+   Dersom du vil spille av videoene
+   direkte uten YouTube, kan du legge
+   MP4-filene ved siden av index.html.
+
+   Eksempel: oblig3: "cerise.mp4"
+====================================== */
+
+const localVideos = {
+
+    oblig3: "",
+
+    oblig1: "",
+
+    oblig2: ""
+
+};
+
+
+/* ======================================
+   ALLE PROSJEKTER
+
+   Alle ni JPG-bildene er inkludert.
+====================================== */
+
+const projects = [
+
+    {
+        id: "oblig3",
+        number: "03",
+        title: "Maison Cerise",
+        category: "Reklamefilm",
+
+        description:
+            "En konseptuell reklamefilm for en kirsebærinspirert lipgloss. Prosjektet kombinerer produktanimasjon, materialer, animert gloss og et helhetlig visuelt uttrykk.",
+
+        images: [
+            "arnold_render1.jpg",
+            "cerise_arnold1.jpg",
+            "cerise_arnold2.jpg"
+        ]
+    },
+
+    {
+        id: "oblig1",
+        number: "01",
+        title: "Robot",
+        category: "Karakteranimasjon",
+
+        description:
+            "En karakteranimasjon av en liten robot i et stilisert landskap, med fokus på modellering, karakterbevegelse og miljødesign.",
+
+        images: [
+            "render_1.jpg",
+            "render_3.jpg",
+            "render_5.jpg"
+        ]
+    },
+
+    {
+        id: "oblig2",
+        number: "02",
+        title: "Wizard Lab",
+        category: "Dynamikk og visuelle effekter",
+
+        description:
+            "Et magisk laboratorium i en fantasifull skog. Prosjektet kombinerer stiliserte karakterer, dynamiske elementer og visuelle effekter.",
+
+        images: [
+            "render3-3danimasjon.jpg",
+            "render-1-animasjon.jpg",
+            "render-2-3danimasjon.jpg"
+        ]
+    }
+
+];
+
+
+/* ======================================
+   IKONER
+====================================== */
+
+const icons = {
+
+    left: `
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+
+            <path d="M15 5l-7 7 7 7"/>
+
+        </svg>
+    `,
+
+    right: `
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+
+            <path d="M9 5l7 7-7 7"/>
+
+        </svg>
+    `,
+
+    play: `
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+
+            <path d="M8 4v16l13-8z"/>
+
+        </svg>
+    `
+
+};
+
+
+/* ======================================
+   YOUTUBE
+====================================== */
+
+function getVideoId(value) {
+
+    if (!value) return null;
+
+    if (/^[a-zA-Z0-9_-]{11}$/.test(value)) {
+        return value;
+    }
+
+    try {
+
+        const url = new URL(value);
+
+        const id =
+            url.hostname === "youtu.be"
+            ? url.pathname.split("/")[1]
+            : url.searchParams.get("v")
+              || url.pathname.split("/")[2];
+
+        return /^[a-zA-Z0-9_-]{11}$/.test(id)
+            ? id
+            : null;
+
+    } catch {
+
+        return null;
+
+    }
+
+}
+
+
+function createVideo(project) {
+
+    const id = getVideoId(videos[project.id]);
+
+    const localVideo = localVideos[project.id];
+
+    const watchUrl = id
+        ? `https://www.youtube.com/watch?v=${id}`
+        : "";
+
+
+    // Spill av lokal MP4 dersom den er angitt.
+
+    if (localVideo) {
+
+        return `
+
+            <div class="video">
+
+                <video
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="${project.images[0]}">
+
+                    <source
+                        src="${localVideo}"
+                        type="video/mp4">
+
+                </video>
+
+            </div>
+
+            <div class="video-caption">
+
+                <span>
+                    ${project.number}.1 — Animasjonsfilm
+                </span>
+
+                ${id ? `
+                    <a href="${watchUrl}"
+                       target="_blank"
+                       rel="noopener">
+                        YouTube ↗
+                    </a>
+                ` : ""}
+
+            </div>
+
+        `;
+
+    }
+
+
+    // YouTube på publisert nettside eller localhost.
+
+    if (id && location.protocol !== "file:") {
+
+        return `
+
+            <div class="video">
+
+                <iframe
+                    src="https://www.youtube.com/embed/${id}?rel=0&playsinline=1"
+                    title="${project.title} – Animasjonsfilm"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+
+                </iframe>
+
+            </div>
+
+            <div class="video-caption">
+
+                <span>
+                    ${project.number}.1 — Animasjonsfilm
+                </span>
+
+                <a href="${watchUrl}"
+                   target="_blank"
+                   rel="noopener">
+
+                    YouTube ↗
+
+                </a>
+
+            </div>
+
+        `;
+
+    }
+
+
+    // Unngå stygg YouTube-feilmelding i Finder.
+
+    if (id) {
+
+        return `
+
+            <div class="video">
+
+                <img
+                    class="video-poster"
+                    src="${project.images[0]}"
+                    alt="${project.title}">
+
+                <div class="video-placeholder">
+
+                    <a
+                        class="play-button"
+                        href="${watchUrl}"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Se video på YouTube">
+
+                        ${icons.play}
+
+                    </a>
+
+                </div>
+
+                <span class="video-status">
+
+                    Lokal forhåndsvisning
+
+                </span>
+
+            </div>
+
+            <div class="video-caption">
+
+                <span>
+                    ${project.number}.1 — Animasjonsfilm
+                </span>
+
+                <a href="${watchUrl}"
+                   target="_blank"
+                   rel="noopener">
+
+                    YouTube ↗
+
+                </a>
+
+            </div>
+
+        `;
+
+    }
+
+
+    // Plassholder for video som ikke er lagt inn ennå.
+
+    return `
+
+        <div class="video">
+
+            <img
+                class="video-poster"
+                src="${project.images[0]}"
+                alt="${project.title}">
+
+            <span class="video-status">
+
+                Animasjonsfilm — kommer
+
+            </span>
+
+        </div>
+
+        <div class="video-caption">
+
+            <span>
+                ${project.number}.1 — Animasjonsfilm
+            </span>
+
+            <span>YouTube</span>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ======================================
+   OPPRETT PROSJEKTSEKSJONENE
+====================================== */
+
+const navigation =
+    document.querySelector("#navigation");
+
+const content =
+    document.querySelector("#projects");
+
+
+projects.forEach((project, projectIndex) => {
+
+
+    navigation.insertAdjacentHTML(
+
+        "beforeend",
+
+        `
+
+        <a
+            href="#${project.id}"
+            class="nav-item ${projectIndex === 0 ? "active" : ""}">
+
+            <span class="nav-number">
+                ${project.number}
+            </span>
+
+            <span>${project.title}</span>
+
+        </a>
+
+        `
+
+    );
+
+
+    const section = document.createElement("section");
+
+    section.id = project.id;
+
+    section.className = "project";
+
+
+    section.innerHTML = `
+
+        <div class="project-index">
+
+            <span>
+
+                Obligatorisk oppgave ${project.number}
+
+            </span>
+
+            <span class="index-number">
+
+                ${project.number} / 03
+
+            </span>
+
+        </div>
+
+
+        <h2>${project.title}</h2>
+
+
+        <p class="description">
+
+            ${project.description}
+
+        </p>
+
+
+        <!-- VIDEO -->
+
+        <div class="media-heading">
+
+            <h3>Animasjonsfilm</h3>
+
+            <span>
+                ${localVideos[project.id] ? "MP4" : "YouTube"}
+            </span>
+
+        </div>
+
+        ${createVideo(project)}
+
+
+        <!-- ARNOLD-BILDER -->
+
+        <div class="gallery-section">
+
+            <div class="media-heading">
+
+                <h3>Arnold-stillbilder</h3>
+
+                <span>
+                    ${project.images.length} bilder
+                </span>
+
+            </div>
+
+
+            <div
+                class="carousel"
+                aria-label="${project.title} – bildegalleri">
+
+
+                <div class="carousel-stage">
+
+
+                    ${project.images.map((src, i) => `
+
+                        <button
+                            class="slide"
+                            aria-label="Vis stillbilde ${i+1}"
+                            data-index="${i}">
+
+                            <img
+                                src="${src}"
+                                alt="${project.title} – Arnold-stillbilde ${i+1}">
+
+                        </button>
+
+                    `).join("")}
+
+
+                    <button
+                        class="carousel-arrow prev"
+                        aria-label="Forrige bilde">
+
+                        ${icons.left}
+
+                    </button>
+
+
+                    <button
+                        class="carousel-arrow next"
+                        aria-label="Neste bilde">
+
+                        ${icons.right}
+
+                    </button>
+
+                </div>
+
+
+                <div class="dots">
+
+                    ${project.images.map((_, i) => `
+
+                        <button
+                            class="dot"
+                            aria-label="Gå til bilde ${i+1}">
+
+                        </button>
+
+                    `).join("")}
+
+                </div>
+
+
+                <p class="gallery-caption">
+
+                    <span class="image-counter"
+                          aria-live="polite">
+                    </span>
+
+                    &nbsp; · &nbsp;
+
+                    Klikk på hovedbildet for full størrelse
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="project-meta">
+
+            <span>Autodesk Maya</span>
+
+            <span>Arnold Renderer</span>
+
+            <span>${project.category}</span>
+
+        </div>
+
+    `;
+
+
+    content.appendChild(section);
+
+
+    /* ======================================
+       SIRKULÆR KARUSELL
+    ====================================== */
+
+    const slides = [
+        ...section.querySelectorAll(".slide")
+    ];
+
+    const dots = [
+        ...section.querySelectorAll(".dot")
+    ];
+
+    const carousel =
+        section.querySelector(".carousel");
+
+    const stage =
+        section.querySelector(".carousel-stage");
+
+    const count = slides.length;
+
+    let current = 0;
+
+
+    function showImage(index) {
+
+        current = (index + count) % count;
+
+        const previous =
+            (current - 1 + count) % count;
+
+        const next =
+            (current + 1) % count;
+
+
+        slides.forEach((slide, i) => {
+
+            slide.classList.remove(
+                "center",
+                "left",
+                "right"
+            );
+
+            if (i === current) {
+
+                slide.classList.add("center");
+
+            } else if (i === previous) {
+
+                slide.classList.add("left");
+
+            } else if (i === next) {
+
+                slide.classList.add("right");
+
+            }
+
+            slide.setAttribute(
+                "aria-current",
+                String(i === current)
+            );
+
+            slide.tabIndex =
+                i === current ||
+                i === previous ||
+                i === next
+                ? 0 : -1;
+
+        });
+
+
+        dots.forEach((dot, i) => {
+
+            dot.classList.toggle(
+                "active",
+                i === current
+            );
+
+            dot.setAttribute(
+                "aria-current",
+                String(i === current)
+            );
+
+        });
+
+
+        section.querySelector(
+            ".image-counter"
+        ).textContent =
+
+            String(current+1).padStart(2, "0")
+
+            + " / " +
+
+            String(count).padStart(2, "0");
+
+    }
+
+
+    section.querySelector(".prev").onclick =
+        () => showImage(current - 1);
+
+
+    section.querySelector(".next").onclick =
+        () => showImage(current + 1);
+
+
+    dots.forEach((dot, i) => {
+
+        dot.onclick = () => showImage(i);
+
+    });
+
+
+    slides.forEach((slide, i) => {
+
+        slide.onclick = () => {
+
+            if (i === current) {
+
+                openLightbox(
+                    project,
+                    current,
+                    showImage
+                );
+
+            } else {
+
+                showImage(i);
+
+            }
+
+        };
+
+    });
+
+
+    // Navigasjon med piltaster.
+
+    carousel.addEventListener("keydown", event => {
+
+        if (event.key === "ArrowLeft") {
+
+            event.preventDefault();
+
+            showImage(current - 1);
+
+        }
+
+        if (event.key === "ArrowRight") {
+
+            event.preventDefault();
+
+            showImage(current + 1);
+
+        }
+
+    });
+
+
+    // Sveiping på mobil.
+
+    let startX = 0;
+
+    let startY = 0;
+
+
+    stage.addEventListener("touchstart", event => {
+
+        startX = event.changedTouches[0].clientX;
+
+        startY = event.changedTouches[0].clientY;
+
+    }, { passive: true });
+
+
+    stage.addEventListener("touchend", event => {
+
+        const dx =
+            event.changedTouches[0].clientX - startX;
+
+        const dy =
+            event.changedTouches[0].clientY - startY;
+
+        if (Math.abs(dx) < Math.abs(dy)) return;
+
+        if (dx > 45) {
+
+            showImage(current - 1);
+
+        }
+
+        if (dx < -45) {
+
+            showImage(current + 1);
+
+        }
+
+    }, { passive: true });
+
+
+    showImage(0);
+
+});
+
+
+/* ======================================
+   FULLSKJERMSGALLERI
+====================================== */
+
+const lightbox =
+    document.querySelector("#lightbox");
+
+let activeProject = null;
+
+let activeIndex = 0;
+
+let syncCarousel = null;
+
+
+function openLightbox(project, index, callback) {
+
+    activeProject = project;
+
+    activeIndex = index;
+
+    syncCarousel = callback;
+
+    updateLightbox();
+
+    lightbox.showModal();
+
+}
+
+
+function updateLightbox() {
+
+    document.querySelector(
+        "#lightbox-title"
+    ).textContent =
+
+        activeProject.title + " — Arnold-stillbilder";
+
+
+    const image =
+        document.querySelector("#large-image");
+
+
+    image.src =
+        activeProject.images[activeIndex];
+
+
+    image.alt =
+
+        activeProject.title +
+
+        " – Stillbilde " +
+
+        (activeIndex + 1);
+
+
+    document.querySelector(
+        "#large-count"
+    ).textContent =
+
+        `${activeIndex+1} / ${activeProject.images.length}`;
+
+}
+
+
+function moveLightbox(direction) {
+
+    if (!activeProject) return;
+
+    const total = activeProject.images.length;
+
+    activeIndex =
+        (activeIndex + direction + total) % total;
+
+    updateLightbox();
+
+    if (syncCarousel) {
+
+        syncCarousel(activeIndex);
+
+    }
+
+}
+
+
+document.querySelector("#close-lightbox").onclick =
+    () => lightbox.close();
+
+
+document.querySelector("#large-prev").onclick =
+    () => moveLightbox(-1);
+
+
+document.querySelector("#large-next").onclick =
+    () => moveLightbox(1);
+
+
+lightbox.addEventListener("click", event => {
+
+    if (event.target === lightbox) {
+
+        lightbox.close();
+
+    }
+
+});
+
+
+lightbox.addEventListener("keydown", event => {
+
+    if (event.key === "ArrowLeft") {
+
+        event.preventDefault();
+
+        moveLightbox(-1);
+
+    }
+
+    if (event.key === "ArrowRight") {
+
+        event.preventDefault();
+
+        moveLightbox(1);
+
+    }
+
+});
+
+
+/* ======================================
+   AKTIV NAVIGASJON
+====================================== */
+
+function updateNavigation() {
+
+    let active = projects[0].id;
+
+    document.querySelectorAll(".project")
+        .forEach(section => {
+
+            if (section.getBoundingClientRect().top <= 160) {
+
+                active = section.id;
+
+            }
+
+        });
+
+
+    document.querySelectorAll(".nav-item")
+        .forEach(link => {
+
+            const selected =
+                link.getAttribute("href") === "#" + active;
+
+            link.classList.toggle(
+                "active",
+                selected
+            );
+
+            if (selected) {
+
+                link.setAttribute(
+                    "aria-current",
+                    "location"
+                );
+
+            } else {
+
+                link.removeAttribute(
+                    "aria-current"
+                );
+
+            }
+
+        });
+
+}
+
+
+window.addEventListener(
+
+    "scroll",
+
+    updateNavigation,
+
+    { passive: true }
+
+);
+
+updateNavigation();
+
+</script>
+
+</body>
+</html>
+
